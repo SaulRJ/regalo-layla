@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Feliz Cumpleaños mi Layla!</title>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;700&display=swap');
+
+        body {
+            font-family: 'Quicksand', sans-serif;
+            background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%);
+            margin: 0;
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        h1 {
+            font-family: 'Pacifico', cursive;
+            color: #ff6b6b;
+            font-size: 3.5rem;
+            text-align: center;
+            margin-top: 2rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        p.mensaje {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #555;
+            max-width: 600px;
+            padding: 0 20px;
+            line-height: 1.6;
+        }
+
+        /* Pantalla Inicial */
+        #intro-screen {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+
+        #intro-screen h2 {
+            font-family: 'Pacifico', cursive;
+            color: white;
+            font-size: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+
+        .gift-btn {
+            font-size: 5rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            animation: bounce 2s infinite;
+            transition: transform 0.3s;
+        }
+
+        .gift-btn:hover { transform: scale(1.1) rotate(5deg); }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-30px); }
+            60% { transform: translateY(-15px); }
+        }
+
+        /* Galería Flip 3D */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin: 2rem 0;
+            padding: 0 20px;
+        }
+
+        .polaroid {
+            width: 220px;
+            height: 230px;
+            perspective: 1000px;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .polaroid:hover { transform: scale(1.05) rotate(-2deg); }
+
+        .polaroid-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .polaroid.is-flipped .polaroid-inner { transform: rotateY(180deg); }
+
+        .polaroid-front, .polaroid-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 4px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+        }
+
+        .polaroid-front { background: white; padding: 10px 10px 20px 10px; }
+        .polaroid-front img { width: 100%; height: 100%; object-fit: cover; border-radius: 2px; }
+
+        .polaroid-back {
+            background: #ff6b6b;
+            color: white;
+            transform: rotateY(180deg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Pacifico', cursive;
+            font-size: 2.5rem;
+            border: 5px solid white;
+        }
+
+        /* Botones */
+        .links-container { display: flex; gap: 20px; margin-bottom: 3rem; }
+
+        .action-btn {
+            background-color: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            padding: 15px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: background 0.3s, transform 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.4);
+        }
+
+        .action-btn:hover { background-color: #ff4757; transform: translateY(-3px); }
+    </style>
+</head>
+<body>
+
+    <div id="intro-screen">
+        <h2>Tengo una sorpresa para ti...</h2>
+        <button class="gift-btn" onclick="abrirRegalo()">🎁</button>
+        <p style="color: white; font-weight: bold; margin-top: 1rem;">¡Toca el regalo!</p>
+    </div>
+
+    <audio id="musica" src="cancion.mp3"></audio>
+
+    <h1>¡Feliz Cumpleaños!</h1>
+    <p class="mensaje">
+        Aunque estemos lejos, no quería dejar pasar este día sin celebrarte. 
+        Espero que disfrutes mucho tu día y poder verte pronto, tqm y lo sabes.
+        Sigue siendo esa niña maravillosa que eres, llena de alegría y amor.
+        Yo se que pronto nos veremos y te podre dar el abrazo que tantas ganas
+        tengo de darte, no cambies por nada del mundo porque eres perfecta tal
+        y como eres.
+        Agradezco mucho por tener la suerte de haber podido conocer a una
+        persona tan linda y especial como tú, cuidate mucho y que cumplas muchos más,
+        feliz cumpleaños mi Layla, te quiero mucho y espero que este regalo te guste.
+    </p>
+
+    <div class="gallery">
+        <!-- Foto 1 -->
+        <div class="polaroid" onclick="this.classList.toggle('is-flipped')">
+            <div class="polaroid-inner">
+                <div class="polaroid-front"><img src="foto1.jpg" alt="Foto 1"></div>
+                <div class="polaroid-back"><span>Linda</span></div>
+            </div>
+        </div>
+        <!-- Foto 2 -->
+        <div class="polaroid" onclick="this.classList.toggle('is-flipped')">
+            <div class="polaroid-inner">
+                <div class="polaroid-front"><img src="foto2.jpg" alt="Foto 2"></div>
+                <div class="polaroid-back"><span>Hermosa</span></div>
+            </div>
+        </div>
+        <!-- Foto 3 -->
+        <div class="polaroid" onclick="this.classList.toggle('is-flipped')">
+            <div class="polaroid-inner">
+                <div class="polaroid-front"><img src="foto3.jpg" alt="Foto 3"></div>
+                <div class="polaroid-back"><span>Preciosa</span></div>
+            </div>
+        </div>
+        <!-- Foto 4 -->
+        <div class="polaroid" onclick="this.classList.toggle('is-flipped')">
+            <div class="polaroid-inner">
+                <div class="polaroid-front"><img src="foto4.jpg" alt="Foto 4"></div>
+                <div class="polaroid-back"><span>Bella</span></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="links-container">
+        <a href="https://www.youtube.com/watch?v=ixZO0j_LCj4&list=RDixZO0j_LCj4&start_radio=1" target="_blank" class="action-btn">Click aqui 🎶</a>
+        <a href="https://www.youtube.com/watch?v=mTFtd79xG-k&list=RDF011hM_4Vgs&index=6" target="_blank" class="action-btn">Click aqui 🎶</a>
+    </div>
+
+    <script>
+        function abrirRegalo() {
+            // 1. Reproducir la música con volumen ajustado
+            var audio = document.getElementById("musica");
+            audio.volume = 0.3; 
+            audio.play().catch(function(error) {
+                console.log("El navegador bloqueó el autoplay", error);
+            });
+
+            // 2. Tirar Confeti
+            var duration = 3 * 1000;
+            var animationEnd = Date.now() + duration;
+            var defaults = { startVelocity: 30, spread: 360, ticks: 60, zIndex: 0 };
+
+            function randomInRange(min, max) { return Math.random() * (max - min) + min; }
+
+            var interval = setInterval(function() {
+                var timeLeft = animationEnd - Date.now();
+                if (timeLeft <= 0) return clearInterval(interval);
+                var particleCount = 50 * (timeLeft / duration);
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.1, 0.3), y: Math.random() - 0.2 } }));
+                confetti(Object.assign({}, defaults, { particleCount, origin: { x: randomInRange(0.7, 0.9), y: Math.random() - 0.2 } }));
+            }, 250);
+
+            // 3. Ocultar pantalla inicio
+            var intro = document.getElementById("intro-screen");
+            intro.style.opacity = "0";
+            setTimeout(() => { intro.style.visibility = "hidden"; }, 800);
+        }
+    </script>
+</body>
+</html>
